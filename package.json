@@ -1,0 +1,62 @@
+{
+  "name": "klikor-bridge",
+  "displayName": "Klikor Bridge",
+  "description": "Control VS Code from Klikor — debug controls, any command, terminal input.",
+  "version": "1.0.0",
+  "publisher": "klikor",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NovemberFalls/klikor-vscode-bridge.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "klikor.activateSession",
+        "title": "Klikor: Make This Window the Active Target"
+      }
+    ],
+    "configuration": {
+      "title": "Klikor Bridge",
+      "properties": {
+        "klikor.serverHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host/IP where the Klikor desktop app's VS Code bridge server is listening."
+        },
+        "klikor.serverPort": {
+          "type": "number",
+          "default": 48969,
+          "description": "Port where the Klikor desktop app's VS Code bridge server is listening."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "bundle": "node esbuild.js",
+    "vscode:prepublish": "npm run bundle",
+    "package": "npm run compile && npm run bundle && npx @vscode/vsce package --allow-missing-repository",
+    "test:protocol": "npm run compile && node test/protocol-smoke.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}
